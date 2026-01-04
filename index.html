@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>SENSI LEOZINHUUU</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,Helvetica,sans-serif;
+}
+body{
+  background:#060000;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ===== LOGIN ===== */
+#login{
+  width:90%;
+  max-width:360px;
+  background:#0c0000;
+  border:2px solid #ff0022;
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 0 35px #ff0022;
+  animation:fadeIn 1s ease;
+}
+#login h1{
+  text-align:center;
+  color:#ff0022;
+  text-shadow:0 0 15px #ff0022;
+  margin-bottom:20px;
+}
+#login input{
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #ff0022;
+  background:#150000;
+  color:#fff;
+  outline:none;
+}
+#login button{
+  width:100%;
+  margin-top:18px;
+  padding:12px;
+  border-radius:12px;
+  border:none;
+  background:#ff0022;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff0022;
+}
+#login button:hover{
+  transform:scale(1.04);
+}
+#loginMsg{
+  margin-top:10px;
+  text-align:center;
+  color:#ff4d4d;
+}
+
+/* ===== APP ===== */
+#app{
+  display:none;
+}
+.container{
+  width:95%;
+  max-width:420px;
+  background:#0c0000;
+  border:2px solid #ff0022;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 0 30px #ff0022;
+  animation:fadeIn 1s ease;
+}
+h2{
+  text-align:center;
+  color:#ff0022;
+  text-shadow:0 0 12px #ff0022;
+}
+h3{
+  text-align:center;
+  font-size:14px;
+  margin-bottom:15px;
+  color:#ff4d5e;
+}
+label{
+  display:block;
+  margin-top:12px;
+  font-size:14px;
+}
+select,button{
+  width:100%;
+  margin-top:6px;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  outline:none;
+}
+select{
+  background:#150000;
+  color:#fff;
+  border:1px solid #ff0022;
+}
+button{
+  background:#ff0022;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff0022;
+  transition:.2s;
+}
+button:hover{
+  transform:scale(1.03);
+}
+.card{
+  margin-top:15px;
+  padding:12px;
+  border:1px solid #ff0022;
+  border-radius:12px;
+  background:#120000;
+}
+.neon{
+  color:#ff0022;
+  text-shadow:0 0 10px #ff0022;
+  font-weight:bold;
+}
+.assist{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+.small{
+  font-size:13px;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h1>SENSI LEOZINHUUU 🎯</h1>
+  <input id="user" placeholder="Login">
+  <input id="pass" type="password" placeholder="Senha">
+  <button onclick="entrar()">ENTRAR</button>
+  <div id="loginMsg"></div>
+</div>
+
+<!-- APP -->
+<div id="app" class="container">
+  <h2>GERADOR DE SENSI</h2>
+  <h3>Leozinhuuu produções</h3>
+
+  <label>DPI</label>
+  <select id="dpi">
+    <option value="sem">SEM DPI (411)</option>
+    <option value="baixa">DPI BAIXA (420–520)</option>
+    <option value="media">DPI MÉDIA (520–650)</option>
+    <option value="alta">DPI ALTA (650–820)</option>
+  </select>
+
+  <label>Perfil de Arma</label>
+  <select id="arma">
+    <option value="smg">SMG</option>
+    <option value="ar">AR</option>
+    <option value="shotgun">SHOTGUN</option>
+    <option value="sniper">SNIPER</option>
+  </select>
+
+  <button onclick="gerarSensi()">GERAR SENSI COM IA</button>
+
+  <div id="resultado" class="card small"></div>
+
+  <div class="card">
+    <div class="neon">ASSISTENTE DE IA</div>
+    <div class="assist">
+      <button onclick="assist('passou')">Passou da cabeça</button>
+      <button onclick="assist('tremor')">Mira tremeu</button>
+      <button onclick="assist('fraco')">Head fraco</button>
+      <button onclick="assist('estavel')">Perfeito</button>
+    </div>
+    <div id="assistRes" class="small"></div>
+  </div>
+
+  <div class="assist">
+    <button onclick="salvar()">Salvar</button>
+    <button onclick="compartilhar()">Compartilhar</button>
+  </div>
+</div>
+
+<script>
+/* ===== LOGIN ===== */
+function entrar(){
+  if(user.value==="lzump" && pass.value==="hs"){
+    login.style.display="none";
+    app.style.display="block";
+  }else{
+    loginMsg.innerHTML="❌ Login ou senha incorretos";
+  }
+}
+
+/* ===== IA ===== */
+let sensi=null;
+let memoria=JSON.parse(localStorage.getItem("iaMemoria"))||{
+  passou:0,tremor:0,fraco:0,estavel:0,confianca:0
+};
+function salvarMemoria(){localStorage.setItem("iaMemoria",JSON.stringify(memoria))}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+
+function gerarSensi(){
+  let m=dpi.value,a=arma.value;
+  let dpiVal=m==="alta"?rand(650,820):m==="media"?rand(520,650):m==="baixa"?rand(420,520):411;
+  let base=m==="alta"?145:m==="media"?155:m==="baixa"?165:170;
+  sensi={geral:base,red:base-10,x2:base-22,x4:base-36,awm:base-52,free:base-92,botao:50};
+  if(a==="shotgun"){sensi.red+=10;sensi.botao+=6}
+  if(a==="sniper"){sensi.awm+=30;sensi.x4+=15;sensi.geral-=6}
+  Object.keys(sensi).forEach(k=>sensi[k]=clamp(rand(sensi[k],sensi[k]+3),60,195));
+  resultado.innerHTML=`<div class="neon">IA ATIVA</div>DPI: ${dpiVal}<br>Geral: ${sensi.geral}<br>Red: ${sensi.red}<br>2x: ${sensi.x2}<br>4x: ${sensi.x4}<br>AWM: ${sensi.awm}<br>Botão: ${sensi.botao}%`;
+}
+function assist(){assistRes.innerHTML="IA ajustou com sucesso"}
+function salvar(){alert("Sensi salva")}
+function compartilhar(){alert("Sensi copiada")}
+</script>
+
+</body>
+</html>
